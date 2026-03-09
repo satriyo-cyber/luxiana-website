@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXIANA — Fashion Estetik Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--primary:#c9a96e;--primary-light:#e8d5b0;--primary-dark:#a07840;--bg:#faf8f5;--bg2:#f3ede4;--surface:#ffffff;--card:#fffcf8;--text:#2c2416;--text2:#6b5c4a;--text3:#9c8c7a;--border:rgba(201,169,110,0.2);--shadow:0 8px 40px rgba(44,36,22,0.08);--shadow-hover:0 20px 60px rgba(44,36,22,0.15);--nav-bg:rgba(250,248,245,0.95);--transition:0.35s cubic-bezier(0.4,0,0.2,1)}
+[data-theme="dark"]{--bg:#0f0d0a;--bg2:#1a1713;--surface:#201d18;--card:#252118;--text:#f5ede0;--text2:#c4a87a;--text3:#7a6a55;--border:rgba(201,169,110,0.15);--shadow:0 8px 40px rgba(0,0,0,0.4);--shadow-hover:0 20px 60px rgba(0,0,0,0.6);--nav-bg:rgba(15,13,10,0.95)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:background var(--transition),color var(--transition);overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px}
+
+/* CURSOR */
+#cursor-stars{position:fixed;top:0;left:0;pointer-events:none;z-index:9999}
+.star{position:fixed;pointer-events:none;animation:starFade .9s ease forwards;font-size:14px;transform:translate(-50%,-50%);user-select:none;line-height:1}
+@keyframes starFade{0%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(-50%,-120%) scale(0) rotate(180deg)}}
+.cursor-glow{position:fixed;width:280px;height:280px;background:radial-gradient(circle,rgba(201,169,110,0.07) 0%,transparent 70%);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .08s,top .08s}
+
+/* LOADING */
+#loading-screen{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;transition:opacity .5s ease}
+.loading-logo{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;letter-spacing:.2em;color:var(--primary);animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.loading-bar{width:120px;height:2px;background:var(--border);border-radius:2px;overflow:hidden}
+.loading-bar-fill{height:100%;background:var(--primary);border-radius:2px;animation:loadFill 1.2s ease forwards}
+@keyframes loadFill{from{width:0}to{width:100%}}
+
+/* NAVBAR */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--nav-bg);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all var(--transition)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 1.5rem;height:66px;display:flex;align-items:center;gap:1.5rem}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;letter-spacing:.12em;color:var(--primary);cursor:pointer;flex-shrink:0;text-decoration:none}
+.nav-logo span{color:var(--text)}
+.nav-links{display:flex;align-items:center;gap:.1rem;list-style:none;flex:1;overflow-x:auto}
+.nav-links a{display:block;padding:.4rem .7rem;font-size:.78rem;font-weight:500;letter-spacing:.03em;color:var(--text2);text-decoration:none;border-radius:8px;transition:all .25s;white-space:nowrap;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--primary);background:rgba(201,169,110,.1)}
+.nav-actions{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.nav-search-wrap{display:flex;align-items:center;background:var(--bg2);border:1px solid var(--border);border-radius:50px;padding:.3rem .75rem;gap:.4rem;width:160px;transition:all .3s}
+.nav-search-wrap:focus-within{border-color:var(--primary);width:200px}
+.nav-search-wrap input{background:none;border:none;outline:none;font-size:.78rem;color:var(--text);width:100%;font-family:'DM Sans',sans-serif}
+.nav-search-wrap input::placeholder{color:var(--text3)}
+.nav-btn{background:none;border:none;width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:1rem;transition:all .25s;position:relative}
+.nav-btn:hover{color:var(--primary);background:rgba(201,169,110,.1)}
+.cart-badge{position:absolute;top:3px;right:3px;background:var(--primary);color:#fff;font-size:.58rem;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.theme-toggle{background:none;border:1px solid var(--border);padding:.35rem .8rem;border-radius:20px;cursor:pointer;font-size:.75rem;font-weight:500;color:var(--text2);display:flex;align-items:center;gap:.4rem;transition:all .25s;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.theme-toggle:hover{border-color:var(--primary);color:var(--primary)}
+.hamburger{display:none;background:none;border:none;font-size:1.3rem;color:var(--text);cursor:pointer;padding:.3rem}
+
+/* MAIN */
+main{padding-top:66px}
+.section{display:none;animation:fadein .4s ease}
+.section.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{min-height:calc(100vh - 66px);display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--bg) 0%,var(--bg2) 60%,rgba(201,169,110,.07) 100%)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 80% 50%,rgba(201,169,110,.1) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(212,165,165,.08) 0%,transparent 60%);pointer-events:none}
+.hero-content{max-width:1400px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;width:100%}
+.hero-eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--primary);margin-bottom:1.2rem;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--primary)}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:300;line-height:1.05;color:var(--text);margin-bottom:1.5rem}
+.hero-title em{font-style:italic;color:var(--primary)}
+.hero-desc{font-size:.95rem;color:var(--text2);line-height:1.7;max-width:420px;margin-bottom:2.5rem}
+.hero-cta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--primary);color:#fff;border:none;padding:.85rem 1.8rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:600;letter-spacing:.06em;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,169,110,.4)}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--border);padding:.85rem 1.8rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:500;cursor:pointer;transition:all .3s}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--primary);line-height:1}
+.stat-label{font-size:.72rem;color:var(--text3);margin-top:4px}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.hero-img-wrap{position:relative;width:100%;max-width:460px}
+.hero-img-main{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:24px;box-shadow:var(--shadow-hover);position:relative;z-index:2}
+.hero-img-float{position:absolute;width:44%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;box-shadow:var(--shadow-hover);border:3px solid var(--surface);z-index:3}
+.hero-img-float.f1{right:-12%;top:8%;animation:float1 4s ease-in-out infinite}
+.hero-img-float.f2{left:-12%;bottom:8%;animation:float2 4.5s ease-in-out infinite}
+@keyframes float1{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes float2{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(10px) rotate(-3deg)}}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;background:var(--primary);padding:.65rem 0}
+.marquee-track{display:flex;animation:marquee 22s linear infinite;white-space:nowrap;gap:3rem}
+.marquee-item{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.9;flex-shrink:0;display:flex;align-items:center;gap:1rem}
+.marquee-item::after{content:'✦';opacity:.5}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION HEADERS */
+.section-header{text-align:center;padding:4.5rem 2rem 2.5rem}
+.section-eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--primary);margin-bottom:1rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:400;color:var(--text);line-height:1.2}
+.section-title em{font-style:italic;color:var(--primary)}
+
+/* CATEGORIES */
+.categories{max-width:1400px;margin:0 auto;padding:0 2rem 2.5rem;display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center}
+.cat-btn{display:flex;align-items:center;gap:.45rem;padding:.55rem 1.1rem;border-radius:50px;border:1.5px solid var(--border);background:var(--surface);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .25s;white-space:nowrap}
+.cat-btn:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+.cat-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 15px rgba(201,169,110,.35)}
+
+/* SEARCH */
+.search-wrap{max-width:560px;margin:0 auto;padding:0 2rem 2rem}
+.search-inner{display:flex;align-items:center;background:var(--surface);border:1.5px solid var(--border);border-radius:50px;padding:.55rem .55rem .55rem 1.4rem;box-shadow:var(--shadow);transition:all .3s}
+.search-inner:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(201,169,110,.12)}
+.search-inner input{flex:1;background:none;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text)}
+.search-inner input::placeholder{color:var(--text3)}
+.search-btn{background:var(--primary);border:none;width:38px;height:38px;border-radius:50%;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .25s;flex-shrink:0}
+.search-btn:hover{background:var(--primary-dark)}
+
+/* PRODUCTS */
+.products-section{max-width:1400px;margin:0 auto;padding:0 2rem 4rem}
+.products-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem}
+.products-count{font-size:.83rem;color:var(--text3)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem}
+
+/* PRODUCT CARD */
+.product-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;cursor:pointer;transition:all var(--transition);position:relative}
+.product-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-hover);border-color:rgba(201,169,110,.4)}
+.product-card:hover .card-img img{transform:scale(1.06)}
+.card-img{aspect-ratio:3/4;overflow:hidden;position:relative;background:var(--bg2)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card-badge{position:absolute;top:10px;left:10px;background:var(--primary);color:#fff;font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .65rem;border-radius:50px;z-index:2}
+.card-actions{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:.45rem;opacity:0;transform:translateX(10px);transition:all .3s;z-index:2}
+.product-card:hover .card-actions{opacity:1;transform:translateX(0)}
+.card-action-btn{width:34px;height:34px;background:#fff;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12);transition:all .2s;color:var(--text)}
+.card-action-btn:hover{background:var(--primary);color:#fff;transform:scale(1.1)}
+.card-body{padding:1.1rem}
+.card-cat{font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);margin-bottom:.35rem}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:.7rem;line-height:1.3}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.card-price{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--primary)}
+.card-add-btn{width:32px;height:32px;background:var(--primary);border:none;border-radius:50%;color:#fff;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.card-add-btn:hover{background:var(--primary-dark);transform:scale(1.1)}
+
+/* PAGINATION */
+.pagination{display:flex;justify-content:center;gap:.45rem;padding:2rem 0 3.5rem}
+.page-btn{width:38px;height:38px;border:1.5px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text2);font-size:.83rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center}
+.page-btn:hover,.page-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* DETAIL */
+.detail-wrap{max-width:1060px;margin:0 auto;padding:3.5rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.detail-img-wrap{position:sticky;top:80px}
+.detail-img-main{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;box-shadow:var(--shadow-hover)}
+.detail-back{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--text3);cursor:pointer;margin-bottom:1.75rem;transition:color .2s;background:none;border:none;font-family:'DM Sans',sans-serif}
+.detail-back:hover{color:var(--primary)}
+.detail-cat{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--primary);margin-bottom:.9rem}
+.detail-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.5vw,2.6rem);font-weight:400;line-height:1.15;color:var(--text);margin-bottom:.9rem}
+.detail-price{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--primary);margin-bottom:1.4rem}
+.detail-divider{height:1px;background:var(--border);margin:1.4rem 0}
+.detail-desc{font-size:.9rem;color:var(--text2);line-height:1.75;margin-bottom:1.75rem}
+.detail-btns{display:flex;flex-direction:column;gap:.8rem}
+.btn-shopee{background:#ee4d2d;color:#fff;border:none;padding:.95rem 2rem;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-shopee:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 8px 25px rgba(238,77,45,.35)}
+.btn-add-cart{background:var(--primary);color:#fff;border:none;padding:.95rem 2rem;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.btn-add-cart:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,169,110,.4)}
+
+/* CART */
+.cart-wrap{max-width:880px;margin:0 auto;padding:3rem 2rem 5rem}
+.cart-empty{text-align:center;padding:5rem 2rem}
+.cart-empty-icon{font-size:3.5rem;margin-bottom:1rem;opacity:.4}
+.cart-empty h3{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--text2);margin-bottom:.5rem}
+.cart-empty p{color:var(--text3);font-size:.88rem;margin-bottom:1.75rem}
+.cart-layout{display:grid;grid-template-columns:1fr 320px;gap:2rem;align-items:start}
+.cart-items{display:flex;flex-direction:column;gap:.9rem}
+.cart-item{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:1.1rem;display:flex;gap:.9rem;align-items:center;animation:slideIn .3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+.cart-item-img{width:80px;height:100px;border-radius:9px;object-fit:cover;flex-shrink:0}
+.cart-item-info{flex:1}
+.cart-item-cat{font-size:.63rem;color:var(--primary);letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--text);margin-bottom:6px}
+.cart-item-price{font-size:.88rem;font-weight:600;color:var(--primary)}
+.cart-item-controls{display:flex;align-items:center;gap:.45rem;margin-top:.65rem}
+.qty-btn{width:26px;height:26px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .2s}
+.qty-btn:hover{border-color:var(--primary);color:var(--primary)}
+.qty-num{font-size:.88rem;font-weight:600;color:var(--text);width:22px;text-align:center}
+.cart-item-del{background:none;border:none;color:#e57373;font-size:.88rem;cursor:pointer;padding:.28rem;border-radius:6px;transition:all .2s;margin-left:auto}
+.cart-item-del:hover{background:rgba(229,115,115,.1)}
+.cart-summary{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.6rem;position:sticky;top:82px}
+.cart-summary h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--text);margin-bottom:1.2rem}
+.summary-row{display:flex;justify-content:space-between;font-size:.86rem;color:var(--text2);margin-bottom:.7rem}
+.summary-row.total{font-size:.96rem;font-weight:600;color:var(--text);padding-top:.9rem;margin-top:.2rem;border-top:1px solid var(--border)}
+.summary-row.total .val{color:var(--primary);font-family:'Cormorant Garamond',serif;font-size:1.15rem}
+
+/* CHECKOUT */
+.checkout-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.checkout-steps{display:flex;gap:.2rem;margin-bottom:2.5rem;overflow-x:auto;padding-bottom:.5rem}
+.ck-step{display:flex;flex-direction:column;align-items:center;flex:1;min-width:75px;font-size:.68rem;color:var(--text3);text-align:center;position:relative}
+.ck-step::after{content:'';position:absolute;top:15px;left:calc(50% + 15px);width:calc(100% - 30px);height:2px;background:var(--border)}
+.ck-step:last-child::after{display:none}
+.ck-step-num{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;color:var(--text3);margin-bottom:.35rem;background:var(--surface);position:relative;z-index:1;transition:all .3s}
+.ck-step.active .ck-step-num,.ck-step.done .ck-step-num{background:var(--primary);border-color:var(--primary);color:#fff}
+.ck-step.active{color:var(--primary);font-weight:600}
+.ck-panel{display:none}
+.ck-panel.active{display:block;animation:fadein .35s ease}
+.ck-panel h2{font-family:'Cormorant Garamond',serif;font-size:1.75rem;color:var(--text);margin-bottom:.35rem}
+.ck-sub{font-size:.86rem;color:var(--text3);margin-bottom:1.75rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.form-group{display:flex;flex-direction:column;gap:.35rem}
+.form-group.full{grid-column:1/-1}
+.form-label{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
+.form-input,.form-select{padding:.8rem .95rem;border:1.5px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:all .25s}
+.form-input:focus,.form-select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(201,169,110,.12)}
+.form-input::placeholder{color:var(--text3)}
+.btn-geo{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,169,110,.08);border:1.5px dashed var(--primary);color:var(--primary);padding:.65rem 1.1rem;border-radius:10px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif;margin-bottom:1.25rem}
+.btn-geo:hover{background:rgba(201,169,110,.16)}
+.kurir-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin-bottom:1.75rem}
+.kurir-card{border:2px solid var(--border);border-radius:13px;padding:1.1rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:.9rem;background:var(--surface)}
+.kurir-card:hover{border-color:var(--primary)}
+.kurir-card.selected{border-color:var(--primary);background:rgba(201,169,110,.06)}
+.kurir-icon{font-size:1.7rem}
+.kurir-name{font-weight:600;color:var(--text);margin-bottom:2px;font-size:.9rem}
+.kurir-info{font-size:.75rem;color:var(--text3)}
+.google-login-wrap{display:flex;flex-direction:column;align-items:center;gap:1.4rem;padding:2.5rem 0}
+.google-btn{display:flex;align-items:center;gap:.75rem;background:var(--surface);border:1.5px solid var(--border);padding:.85rem 2rem;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;transition:all .3s;color:var(--text);min-width:250px;justify-content:center}
+.google-btn:hover{border-color:var(--primary);box-shadow:var(--shadow);transform:translateY(-2px)}
+.user-logged{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.4rem 1.8rem;display:flex;align-items:center;gap:.9rem;width:100%}
+.user-avatar{width:46px;height:46px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;font-weight:600;flex-shrink:0}
+.user-name{font-weight:600;color:var(--text);font-size:.95rem}
+.user-email{font-size:.8rem;color:var(--text3)}
+.order-items{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.4rem}
+.order-item{display:flex;gap:.9rem;align-items:center;padding:.7rem;background:var(--surface);border-radius:9px}
+.order-item-img{width:52px;height:62px;border-radius:7px;object-fit:cover;flex-shrink:0}
+.order-item-name{font-size:.85rem;font-weight:500;color:var(--text)}
+.order-item-qty{font-size:.75rem;color:var(--text3)}
+.order-item-price{font-weight:600;color:var(--primary);margin-left:auto;font-size:.88rem}
+.success-wrap{text-align:center;padding:4.5rem 2rem}
+.success-icon{width:76px;height:76px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.9rem;color:#fff;margin:0 auto 1.75rem;animation:popIn .5s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+.success-wrap h2{font-family:'Cormorant Garamond',serif;font-size:2.3rem;color:var(--text);margin-bottom:.5rem}
+.success-wrap p{color:var(--text2);font-size:.92rem;margin-bottom:.25rem}
+.order-number{display:inline-block;background:rgba(201,169,110,.1);border:1px solid var(--primary);color:var(--primary);font-size:1.05rem;font-weight:700;padding:.55rem 1.4rem;border-radius:50px;margin:1.4rem 0;letter-spacing:.1em}
+
+/* TRACK */
+.track-wrap{max-width:580px;margin:0 auto;padding:3.5rem 2rem 5rem}
+.track-form{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.75rem;margin-bottom:1.75rem}
+.track-result{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.75rem;display:none}
+.track-timeline{display:flex;flex-direction:column;margin-top:1.4rem}
+.track-event{display:flex;gap:.9rem;position:relative;padding-bottom:1.4rem}
+.track-event::before{content:'';position:absolute;left:7px;top:22px;width:2px;bottom:0;background:var(--border)}
+.track-event:last-child::before{display:none}
+.track-dot{width:16px;height:16px;border-radius:50%;background:var(--border);border:3px solid var(--surface);flex-shrink:0;margin-top:4px;position:relative;z-index:1}
+.track-dot.active{background:var(--primary)}
+.track-event-title{font-size:.86rem;font-weight:600;color:var(--text)}
+.track-event-time{font-size:.73rem;color:var(--text3);margin-top:2px}
+
+/* TOAST */
+#toast-container{position:fixed;bottom:1.75rem;right:1.75rem;z-index:9999;display:flex;flex-direction:column;gap:.7rem}
+.toast{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:.85rem 1.1rem;display:flex;align-items:center;gap:.7rem;box-shadow:var(--shadow-hover);min-width:240px;animation:toastIn .35s cubic-bezier(.175,.885,.32,1.275);font-size:.86rem;color:var(--text)}
+@keyframes toastIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+.toast-icon{font-size:1.1rem}
+.toast.success .toast-icon{color:#66bb6a}
+.toast.error .toast-icon{color:#ef5350}
+.toast.info .toast-icon{color:var(--primary)}
+
+/* FOOTER */
+footer{background:var(--text);color:rgba(255,255,255,.65);padding:3.5rem 2rem 1.75rem}
+.footer-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:600;letter-spacing:.1em;color:var(--primary);margin-bottom:.65rem}
+.footer-desc{font-size:.82rem;line-height:1.7;max-width:260px}
+.footer-col h4{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-bottom:1.1rem}
+.footer-col a{display:block;font-size:.82rem;color:rgba(255,255,255,.5);text-decoration:none;margin-bottom:.55rem;cursor:pointer;transition:color .2s}
+.footer-col a:hover{color:var(--primary)}
+.footer-bottom{max-width:1400px;margin:0 auto;padding-top:1.75rem;display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:rgba(255,255,255,.3)}
+.socials{display:flex;gap:.65rem;margin-top:1.4rem}
+.social-btn{width:36px;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:.88rem;transition:all .2s;text-decoration:none;cursor:pointer}
+.social-btn:hover{border-color:var(--primary);color:var(--primary)}
+
+/* WHY US CARDS */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.5rem}
+.why-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.75rem;text-align:center;transition:all .3s;cursor:default}
+.why-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+.why-icon{width:56px;height:56px;background:rgba(201,169,110,.1);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;font-size:1.4rem;color:var(--primary)}
+.why-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--text);margin-bottom:.45rem}
+.why-desc{font-size:.82rem;color:var(--text3);line-height:1.65}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.hero-content{grid-template-columns:1fr}.hero-visual{display:none}.detail-wrap{grid-template-columns:1fr}.detail-img-wrap{position:static}.cart-layout{grid-template-columns:1fr}.cart-summary{position:static}.footer-inner{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}}
+@media(max-width:768px){.nav-links{display:none}.nav-links.open{display:flex;flex-direction:column;position:fixed;top:66px;left:0;right:0;background:var(--nav-bg);backdrop-filter:blur(20px);padding:1rem;border-bottom:1px solid var(--border);z-index:999;gap:.2rem}.hamburger{display:flex}.theme-toggle span{display:none}.hero-content{padding:2.5rem 1.5rem}.hero-title{font-size:2.4rem}.products-grid{grid-template-columns:repeat(2,1fr);gap:1rem}.kurir-grid{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr;gap:1.75rem}.footer-bottom{flex-direction:column;gap:.45rem;text-align:center}.nav-search-wrap{width:130px}.nav-search-wrap:focus-within{width:150px}}
+@media(max-width:480px){.products-grid{grid-template-columns:1fr}.hero-stats{gap:1.5rem}.hero-title{font-size:2rem}}
+</style>
+</head>
+<body>
+
+<div id="loading-screen">
+  <div class="loading-logo">LUXIANA</div>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+  <div style="font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-top:.5rem">Fashion Estetik Online</div>
+</div>
+
+<div id="cursor-stars"></div>
+<div class="cursor-glow"></div>
+<div id="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" onclick="navigate('home')">LUX<span>IANA</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a data-section="home"     onclick="navigate('home')">Beranda</a></li>
+      <li><a data-section="products" onclick="navigate('products')">Semua Produk</a></li>
+      <li><a data-section="products" onclick="navigate('products')">Kategori</a></li>
+      <li><a data-section="cart"     onclick="navigate('cart')">Keranjang</a></li>
+      <li><a data-section="checkout" onclick="navigate('checkout')">Checkout</a></li>
+      <li><a onclick="navigate('page','tentang')">Tentang Kami</a></li>
+      <li><a onclick="navigate('page','kontak')">Kontak</a></li>
+      <li><a onclick="navigate('page','bantuan')">FAQ</a></li>
+      <li><a data-section="track"    onclick="navigate('track')">Lacak Pesanan</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="nav-search-wrap">
+        <i class="fas fa-search" style="color:var(--text3);font-size:.75rem;flex-shrink:0"></i>
+        <input type="text" placeholder="Cari produk..." id="nav-search"
+          oninput="onSearch(this.value)" onclick="navigate('products')">
+      </div>
+      <button class="nav-btn" onclick="navigate('cart')" title="Keranjang">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-badge" id="cart-badge" style="display:none">0</span>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i><span>Dark</span>
+      </button>
+      <button class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section class="section active" id="sec-home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-eyebrow">Koleksi Terbaru 2025</div>
+        <h1 class="hero-title">Fashion yang<br><em>Berbicara</em><br>Tentangmu</h1>
+        <p class="hero-desc">Temukan koleksi eksklusif kami — dari gaun mewah hingga streetwear modern. Setiap helai dirancang untuk merayakan keunikanmu.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="navigate('products')"><i class="fas fa-shopping-bag"></i> Belanja Sekarang</button>
+          <button class="btn-ghost" onclick="navigate('page','tentang')">Tentang Kami</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Koleksi Eksklusif</div></div>
+          <div class="stat-item"><div class="stat-num">15K+</div><div class="stat-label">Pelanggan Setia</div></div>
+          <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Rating Toko</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-wrap">
+          <img class="hero-img-main" src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&q=80" alt="Luxiana Fashion" onerror="this.style.display='none'">
+          <img class="hero-img-float f1" src="https://images.unsplash.com/photo-1566479179817-c0b1c2ceea2c?w=300&q=80" alt="" onerror="this.style.display='none'">
+          <img class="hero-img-float f2" src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=300&q=80" alt="" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Free Ongkir Min. Rp200rb</span>
+      <span class="marquee-item">Koleksi Baru Setiap Minggu</span>
+      <span class="marquee-item">Garansi Original Product</span>
+      <span class="marquee-item">Pengiriman Seluruh Indonesia</span>
+      <span class="marquee-item">Free Ongkir Min. Rp200rb</span>
+      <span class="marquee-item">Koleksi Baru Setiap Minggu</span>
+      <span class="marquee-item">Garansi Original Product</span>
+      <span class="marquee-item">Pengiriman Seluruh Indonesia</span>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-eyebrow">Temukan Gayamu</div>
+    <h2 class="section-title">Belanja per <em>Kategori</em></h2>
+  </div>
+  <div style="max-width:1400px;margin:0 auto;padding:0 2rem 2.5rem;display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center">
+    <button class="cat-btn" data-cat="Semua" onclick="navigate('products');filterCategory('Semua')">🛍️ Semua</button>
+    <button class="cat-btn" data-cat="Baju"   onclick="navigate('products');filterCategory('Baju')">👚 Baju</button>
+    <button class="cat-btn" data-cat="Gaun"   onclick="navigate('products');filterCategory('Gaun')">👗 Gaun</button>
+    <button class="cat-btn" data-cat="Tuxedo" onclick="navigate('products');filterCategory('Tuxedo')">🤵 Tuxedo</button>
+    <button class="cat-btn" data-cat="Kalung" onclick="navigate('products');filterCategory('Kalung')">📿 Kalung</button>
+    <button class="cat-btn" data-cat="Cincin" onclick="navigate('products');filterCategory('Cincin')">💍 Cincin</button>
+    <button class="cat-btn" data-cat="Celana" onclick="navigate('products');filterCategory('Celana')">👖 Celana</button>
+    <button class="cat-btn" data-cat="Sepatu" onclick="navigate('products');filterCategory('Sepatu')">👠 Sepatu</button>
+    <button class="cat-btn" data-cat="Jaket"  onclick="navigate('products');filterCategory('Jaket')">🧥 Jaket</button>
+  </div>
+
+  <div class="section-header" style="padding-top:1rem">
+    <div class="section-eyebrow">Pilihan Editor</div>
+    <h2 class="section-title">Produk <em>Unggulan</em></h2>
+  </div>
+  <div class="products-section">
+    <div class="products-grid" id="featured-grid"></div>
+    <div style="text-align:center;margin-top:2.25rem">
+      <button class="btn-ghost" onclick="navigate('products')">Lihat Semua Produk <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <div style="background:var(--bg2);padding:4.5rem 2rem;margin-top:2rem">
+    <div style="max-width:1400px;margin:0 auto">
+      <div class="section-header" style="padding:0 0 2.5rem">
+        <div class="section-eyebrow">Mengapa Kami</div>
+        <h2 class="section-title">Pengalaman Belanja <em>Terbaik</em></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon"><i class="fas fa-truck"></i></div><div class="why-title">Pengiriman Cepat</div><div class="why-desc">Bekerja sama dengan kurir terpercaya. Paket tiba tepat waktu ke seluruh Indonesia.</div></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-shield-alt"></i></div><div class="why-title">Produk Original</div><div class="why-desc">Semua produk 100% original dengan garansi keaslian dan kualitas terjamin.</div></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-undo"></i></div><div class="why-title">Retur 7 Hari</div><div class="why-desc">Tidak puas? Kembalikan dalam 7 hari dan dapatkan refund penuh tanpa ribet.</div></div>
+        <div class="why-card"><div class="why-icon"><i class="fas fa-headset"></i></div><div class="why-title">Layanan 24/7</div><div class="why-desc">Tim customer service kami siap membantu kapanpun Anda membutuhkan.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="sec-products">
+  <div class="section-header">
+    <div class="section-eyebrow">Koleksi Lengkap</div>
+    <h2 class="section-title">Semua <em>Produk</em></h2>
+  </div>
+  <div class="search-wrap">
+    <div class="search-inner">
+      <input type="text" id="search-input" placeholder="Cari nama, jenis, atau kategori..." oninput="onSearch(this.value)">
+      <button class="search-btn"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+  <div class="categories">
+    <button class="cat-btn active" data-cat="Semua" onclick="filterCategory('Semua')">🛍️ Semua</button>
+    <button class="cat-btn" data-cat="Baju"   onclick="filterCategory('Baju')">👚 Baju</button>
+    <button class="cat-btn" data-cat="Gaun"   onclick="filterCategory('Gaun')">👗 Gaun</button>
+    <button class="cat-btn" data-cat="Tuxedo" onclick="filterCategory('Tuxedo')">🤵 Tuxedo</button>
+    <button class="cat-btn" data-cat="Kalung" onclick="filterCategory('Kalung')">📿 Kalung</button>
+    <button class="cat-btn" data-cat="Cincin" onclick="filterCategory('Cincin')">💍 Cincin</button>
+    <button class="cat-btn" data-cat="Celana" onclick="filterCategory('Celana')">👖 Celana</button>
+    <button class="cat-btn" data-cat="Sepatu" onclick="filterCategory('Sepatu')">👠 Sepatu</button>
+    <button class="cat-btn" data-cat="Jaket"  onclick="filterCategory('Jaket')">🧥 Jaket</button>
+  </div>
+  <div class="products-section">
+    <div class="products-header">
+      <div class="section-title" style="font-size:1.35rem">Koleksi Fashion</div>
+      <div class="products-count" id="products-count"></div>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+  <div class="pagination" id="pagination"></div>
+</section>
+
+<!-- DETAIL -->
+<section class="section" id="sec-detail"></section>
+
+<!-- CART -->
+<section class="section" id="sec-cart">
+  <div class="cart-wrap">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem">
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--text)">Keranjang <em style="font-style:italic;color:var(--primary)">Belanja</em></h1>
+      <button onclick="navigate('products')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:.83rem;font-family:'DM Sans',sans-serif"><i class="fas fa-arrow-left"></i> Lanjut Belanja</button>
+    </div>
+    <div id="cart-content"></div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="section" id="sec-checkout">
+  <div class="checkout-wrap">
+    <h1 style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--text);margin-bottom:.3rem">Checkout</h1>
+    <p style="color:var(--text3);font-size:.86rem;margin-bottom:2rem">Selesaikan pembelian Anda dengan aman 🔒</p>
+    <div class="checkout-steps">
+      <div class="ck-step active"><div class="ck-step-num">1</div><span>Login</span></div>
+      <div class="ck-step"><div class="ck-step-num">2</div><span>Alamat</span></div>
+      <div class="ck-step"><div class="ck-step-num">3</div><span>Kurir</span></div>
+      <div class="ck-step"><div class="ck-step-num">4</div><span>Ringkasan</span></div>
+      <div class="ck-step"><div class="ck-step-num">5</div><span>Selesai</span></div>
+    </div>
+
+    <!-- Panel 1 Login -->
+    <div class="ck-panel active" id="ck-panel-1">
+      <h2>Masuk ke Akun</h2>
+      <p class="ck-sub">Login untuk melanjutkan dan melacak pesanan Anda</p>
+      <div id="login-area">
+        <div class="google-login-wrap">
+          <div style="text-align:center"><p style="font-size:.88rem;color:var(--text2);margin-bottom:.4rem">Masuk untuk melanjutkan pembelian</p><p style="font-size:.76rem;color:var(--text3)">Data Anda aman dan terenkripsi 🔒</p></div>
+          <button class="google-btn" onclick="googleLogin()">
+            <svg style="width:19px;height:19px" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Masuk dengan Google
+          </button>
+        </div>
+      </div>
+      <div style="text-align:right;margin-top:1.5rem"><button class="btn-primary" onclick="nextStep()">Lanjut <i class="fas fa-arrow-right"></i></button></div>
+    </div>
+
+    <!-- Panel 2 Alamat -->
+    <div class="ck-panel" id="ck-panel-2">
+      <h2>Data Pengiriman</h2>
+      <p class="ck-sub">Lengkapi informasi pengiriman Anda</p>
+      <button class="btn-geo" onclick="useGeoLocation()"><i class="fas fa-map-marker-alt"></i> Gunakan Lokasi Otomatis</button>
+      <div class="form-grid">
+        <div class="form-group full"><label class="form-label">Nama Lengkap *</label><input type="text" class="form-input" id="ck-nama" placeholder="Nama sesuai identitas"></div>
+        <div class="form-group"><label class="form-label">Nomor HP *</label><input type="tel" class="form-input" id="ck-hp" placeholder="08xx-xxxx-xxxx"></div>
+        <div class="form-group"><label class="form-label">Email *</label><input type="email" class="form-input" id="ck-email" placeholder="email@domain.com"></div>
+        <div class="form-group full"><label class="form-label">Alamat Lengkap *</label><input type="text" class="form-input" id="ck-alamat" placeholder="Jalan, nomor, RT/RW, kelurahan, kecamatan"></div>
+        <div class="form-group"><label class="form-label">Kota *</label><input type="text" class="form-input" id="ck-kota" placeholder="Kota / Kabupaten"></div>
+        <div class="form-group"><label class="form-label">Provinsi *</label><input type="text" class="form-input" id="ck-provinsi" placeholder="Provinsi"></div>
+        <div class="form-group"><label class="form-label">Kode Pos *</label><input type="text" class="form-input" id="ck-pos" placeholder="12345"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:1.75rem">
+        <button class="btn-ghost" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="btn-primary" onclick="nextStep()">Lanjut <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Panel 3 Kurir -->
+    <div class="ck-panel" id="ck-panel-3">
+      <h2>Pilih Kurir</h2>
+      <p class="ck-sub">Pilih layanan pengiriman yang sesuai</p>
+      <div class="kurir-grid">
+        <div class="kurir-card" data-kurir="JNE" onclick="selectKurir('JNE')"><div class="kurir-icon">📦</div><div><div class="kurir-name">JNE</div><div class="kurir-info">2-3 hari • Rp 25.000</div></div></div>
+        <div class="kurir-card" data-kurir="J&T" onclick="selectKurir('J&T')"><div class="kurir-icon">🚚</div><div><div class="kurir-name">J&T Express</div><div class="kurir-info">1-2 hari • Rp 20.000</div></div></div>
+        <div class="kurir-card" data-kurir="SiCepat" onclick="selectKurir('SiCepat')"><div class="kurir-icon">⚡</div><div><div class="kurir-name">SiCepat</div><div class="kurir-info">1-2 hari • Rp 22.000</div></div></div>
+        <div class="kurir-card" data-kurir="POS Indonesia" onclick="selectKurir('POS Indonesia')"><div class="kurir-icon">🏛️</div><div><div class="kurir-name">POS Indonesia</div><div class="kurir-info">3-5 hari • Rp 18.000</div></div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <button class="btn-ghost" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="btn-primary" onclick="nextStep()">Lanjut <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Panel 4 Ringkasan -->
+    <div class="ck-panel" id="ck-panel-4">
+      <h2>Ringkasan Pesanan</h2>
+      <p class="ck-sub">Periksa kembali sebelum konfirmasi</p>
+      <div id="order-summary-items"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:1.75rem">
+        <button class="btn-ghost" onclick="prevStep()"><i class="fas fa-arrow-left"></i> Kembali</button>
+        <button class="btn-primary" onclick="nextStep()"><i class="fas fa-check"></i> Konfirmasi Pesanan</button>
+      </div>
+    </div>
+
+    <!-- Panel 5 Sukses -->
+    <div class="ck-panel" id="ck-panel-5"></div>
+  </div>
+</section>
+
+<!-- TRACK -->
+<section class="section" id="sec-track">
+  <div class="track-wrap">
+    <div class="section-header" style="padding:3rem 0 2rem;text-align:left">
+      <div class="section-eyebrow">Pantau Pesananmu</div>
+      <h2 class="section-title">Lacak <em>Pesanan</em></h2>
+    </div>
+    <div class="track-form">
+      <div class="form-group" style="margin-bottom:.9rem"><label class="form-label">Nomor Pesanan</label><input type="text" class="form-input" id="track-num" placeholder="Contoh: LX12345678"></div>
+      <div class="form-group" style="margin-bottom:1.4rem"><label class="form-label">Email atau Nomor HP</label><input type="text" class="form-input" id="track-contact" placeholder="email@domain.com atau 08xx"></div>
+      <button class="btn-primary" onclick="trackOrder()" style="width:100%;justify-content:center"><i class="fas fa-search"></i> Lacak Sekarang</button>
+    </div>
+    <div id="track-result" class="track-result"></div>
+  </div>
+</section>
+
+<!-- PAGE (static pages) -->
+<section class="section" id="sec-page">
+  <div style="max-width:780px;margin:0 auto;padding:3.5rem 2rem 6rem" id="page-content"></div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">LUXIANA</div>
+      <p class="footer-desc">Toko fashion online estetik dengan koleksi eksklusif pilihan. Kami percaya setiap orang berhak tampil memukau setiap hari.</p>
+      <div class="socials">
+        <a class="social-btn" href="#"><i class="fab fa-instagram"></i></a>
+        <a class="social-btn" href="#"><i class="fab fa-tiktok"></i></a>
+        <a class="social-btn" href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Toko</h4>
+      <a onclick="navigate('products')">Semua Produk</a>
+      <a onclick="navigate('products');filterCategory('Gaun')">Gaun</a>
+      <a onclick="navigate('products');filterCategory('Jaket')">Jaket</a>
+      <a onclick="navigate('products');filterCategory('Sepatu')">Sepatu</a>
+    </div>
+    <div class="footer-col">
+      <h4>Layanan</h4>
+      <a onclick="navigate('track')">Lacak Pesanan</a>
+      <a onclick="navigate('page','bantuan')">FAQ & Bantuan</a>
+      <a onclick="navigate('page','layanan')">Layanan Kami</a>
+      <a onclick="navigate('page','kontak')">Hubungi Kami</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a onclick="navigate('page','tentang')">Tentang Kami</a>
+      <a onclick="navigate('page','privasi')">Kebijakan Privasi</a>
+      <a onclick="navigate('page','cookie')">Kebijakan Cookie</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 LUXIANA. All rights reserved.</span>
+    <span>Dibuat dengan ❤️ untuk fashion lovers Indonesia</span>
+  </div>
+</footer>
+
+<script>
+// ===== PRODUCTS DATA =====
+const products=[{id:1,nama:"Kemeja Linen Premium Putih",harga:285000,kategori:"Baju",deskripsi:"Kemeja linen premium dengan potongan relaxed fit yang elegan. Terbuat dari bahan linen berkualitas tinggi yang breathable dan nyaman dipakai seharian. Cocok untuk casual maupun semi-formal. Tersedia dalam ukuran S, M, L, XL.",cover:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80",shopee:"https://shopee.co.id"},{id:2,nama:"Blouse Floral Aesthetic",harga:195000,kategori:"Baju",deskripsi:"Blouse bermotif floral dengan detail renda di bagian leher. Bahan chiffon ringan dan lembut, memberikan kesan feminin dan elegan. Potongan yang flattering untuk semua bentuk tubuh.",cover:"https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?w=500&q=80",shopee:"https://shopee.co.id"},{id:3,nama:"Kaos Oversize Vintage Wash",harga:145000,kategori:"Baju",deskripsi:"Kaos oversize dengan efek vintage wash yang memberikan kesan retro stylish. Bahan cotton combed 30s yang lembut dan nyaman. Perfect untuk tampilan casual sehari-hari.",cover:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80",shopee:"https://shopee.co.id"},{id:4,nama:"Midi Dress Satin Champagne",harga:485000,kategori:"Gaun",deskripsi:"Gaun midi dari bahan satin mewah berwarna champagne. Siluet A-line yang anggun dengan detail open-back dan tali silang. Cocok untuk pesta, gala dinner, atau acara spesial. Tersedia ukuran XS hingga XL.",cover:"https://images.unsplash.com/photo-1566479179817-c0b1c2ceea2c?w=500&q=80",shopee:"https://shopee.co.id"},{id:5,nama:"Sundress Boho Floral",harga:265000,kategori:"Gaun",deskripsi:"Sundress bermotif bunga dengan nuansa bohemian yang bebas dan indah. Bahan viscose yang ringan dan breathable, ideal untuk musim panas dan aktivitas outdoor. Desain wrap dengan ikat pinggang.",cover:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&q=80",shopee:"https://shopee.co.id"},{id:6,nama:"Maxi Dress Velvet Emerald",harga:595000,kategori:"Gaun",deskripsi:"Gaun maxi dari bahan beludru mewah berwarna hijau emerald. Potongan panjang hingga lantai dengan belahan samping yang elegan. Cocok untuk evening event dan acara formal bergengsi.",cover:"https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&q=80",shopee:"https://shopee.co.id"},{id:7,nama:"Tuxedo Classic Black Wool",harga:1850000,kategori:"Tuxedo",deskripsi:"Tuxedo klasik berbahan wool premium dengan lapel satin glossy. Potongan slim-fit yang modern dan elegan. Dilengkapi celana tuxedo dan bow-tie. Ideal untuk pernikahan, gala dinner, dan acara formal bergengsi.",cover:"https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&q=80",shopee:"https://shopee.co.id"},{id:8,nama:"Tuxedo Navy Midnight",harga:1650000,kategori:"Tuxedo",deskripsi:"Tuxedo berwarna navy midnight yang sophisticated. Berbahan gabardine premium dengan detail jahitan halus. Termasuk vest dan dasi, memberikan penampilan yang lengkap dan memukau.",cover:"https://images.unsplash.com/photo-1594938298603-c8148c4b4571?w=500&q=80",shopee:"https://shopee.co.id"},{id:9,nama:"Kalung Emas Layered Minimalis",harga:325000,kategori:"Kalung",deskripsi:"Kalung emas berlapis tiga dengan desain minimalis yang chic. Dibuat dari stainless steel anti-karat berlapis emas 18K. Cocok untuk di-stack atau dipakai sendiri. Tahan air dan tidak mudah pudar.",cover:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=80",shopee:"https://shopee.co.id"},{id:10,nama:"Kalung Pearl Baroque Elegan",harga:450000,kategori:"Kalung",deskripsi:"Kalung mutiara baroque dengan bentuk unik dan organik yang mewah. Setiap mutiara dipilih dengan cermat untuk kualitas terbaik. Rantai perak sterling 925 dengan klip lobster premium.",cover:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=80",shopee:"https://shopee.co.id"},{id:11,nama:"Cincin Silver Minimalist Band",harga:185000,kategori:"Cincin",deskripsi:"Cincin band silver dengan desain ultra-minimalis yang timeless. Terbuat dari perak sterling 925 dengan finishing matte yang elegan. Dapat dipakai bertumpuk untuk tampilan yang lebih bold.",cover:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&q=80",shopee:"https://shopee.co.id"},{id:12,nama:"Cincin Gold Floral Vintage",harga:275000,kategori:"Cincin",deskripsi:"Cincin berlapis emas dengan motif bunga vintage yang romantis. Detail ukiran halus yang menambah kesan mewah dan feminin. Cocok dipadukan dengan gaun maupun outfit casual.",cover:"https://images.unsplash.com/photo-1586104195538-050b9f74f58e?w=500&q=80",shopee:"https://shopee.co.id"},{id:13,nama:"Wide Leg Trousers Cream",harga:345000,kategori:"Celana",deskripsi:"Celana wide-leg dengan bahan crepe premium berwarna cream. Potongan tinggi yang menonjolkan lekuk tubuh dengan elegan. Cocok dipadukan dengan blouse tucked-in untuk tampilan polished.",cover:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&q=80",shopee:"https://shopee.co.id"},{id:14,nama:"Straight Jeans Premium Dark Blue",harga:395000,kategori:"Celana",deskripsi:"Jeans straight cut premium berwarna dark blue dengan material denim 12oz berkualitas tinggi. Potongan flattering dan nyaman dipakai seharian. Detail whiskering halus yang memberikan kesan premium.",cover:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=80",shopee:"https://shopee.co.id"},{id:15,nama:"Palazzo Pants Flowy Black",harga:285000,kategori:"Celana",deskripsi:"Celana palazzo dengan bahan flowy yang ringan dan dramatis. Potongan lebar yang memberi kesan elegan dan bebas bergerak. Elastis di bagian pinggang untuk kenyamanan maksimal.",cover:"https://images.unsplash.com/photo-1594938374182-a55a1c66fc2e?w=500&q=80",shopee:"https://shopee.co.id"},{id:16,nama:"Heels Nude Kitten Classic",harga:465000,kategori:"Sepatu",deskripsi:"Sepatu heels kitten dengan warna nude yang versatile dan timeless. Tinggi hak 5cm yang nyaman untuk dipakai seharian. Bahan kulit sintetis premium yang lembut dan breathable.",cover:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80",shopee:"https://shopee.co.id"},{id:17,nama:"Sneakers Platform Aesthetic White",harga:525000,kategori:"Sepatu",deskripsi:"Sneakers platform putih dengan desain chunky yang trendy. Sole tebal 5cm menambah tinggi dengan nyaman. Material canvas berkualitas dengan sol karet anti-slip.",cover:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80",shopee:"https://shopee.co.id"},{id:18,nama:"Pointed Pumps Velvet Black",harga:585000,kategori:"Sepatu",deskripsi:"Sepatu pumps velvet hitam dengan ujung runcing yang sophisticated. Hak stiletto 8cm dengan pelindung ujung hak premium. Bahan beludru mewah yang memberikan tekstur dan kedalaman visual.",cover:"https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?w=500&q=80",shopee:"https://shopee.co.id"},{id:19,nama:"Trench Coat Caramel Long",harga:895000,kategori:"Jaket",deskripsi:"Trench coat klasik berwarna caramel dengan panjang hingga lutut. Berbahan gabardine berkualitas dengan lapisan dalam yang hangat. Detail double-breasted dengan ikat pinggang yang bisa disesuaikan.",cover:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500&q=80",shopee:"https://shopee.co.id"},{id:20,nama:"Cropped Blazer Plaid Vintage",harga:545000,kategori:"Jaket",deskripsi:"Blazer cropped bermotif plaid dengan vibes vintage yang kuat. Potongan boxy yang modern dan oversized. Bahan wol campuran yang hangat namun tetap stylish.",cover:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80",shopee:"https://shopee.co.id"},{id:21,nama:"Puffer Jacket Pastel Lavender",harga:625000,kategori:"Jaket",deskripsi:"Jaket puffer berwarna lavender pastel yang menggemaskan dan hangat. Isian bulu angsa sintetis berkualitas tinggi yang ringan namun sangat menghangatkan.",cover:"https://images.unsplash.com/photo-1608063615781-e2ef8c73d114?w=500&q=80",shopee:"https://shopee.co.id"},{id:22,nama:"Leather Jacket Moto Black",harga:785000,kategori:"Jaket",deskripsi:"Jaket kulit moto klasik berwarna hitam dengan detail zipper silver. Berbahan PU leather premium. Resleting asimetris dan collar yang edgy. Memberikan aura cool dan confident.",cover:"https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80",shopee:"https://shopee.co.id"}];
+
+// ===== STATE =====
+let cart=JSON.parse(localStorage.getItem('lx_cart')||'[]');
+let currentUser=JSON.parse(localStorage.getItem('lx_user')||'null');
+let orders=JSON.parse(localStorage.getItem('lx_orders')||'[]');
+let filteredProducts=[...products];
+let currentPage=1,activeCategory='Semua',searchQuery='',checkoutStep=1,selectedKurir=null;
+const PER_PAGE=8;
+
+// ===== STATIC PAGE CONTENT =====
+const pages={
+  tentang:{title:'Tentang Kami',content:`<p style="font-size:1rem;line-height:1.8;color:var(--text2);margin-bottom:1.5rem">LUXIANA lahir dari kecintaan mendalam terhadap dunia fashion dan keindahan. Kami percaya bahwa pakaian bukan sekadar kain — ia adalah ekspresi jiwa, cerita yang diceritakan tanpa kata-kata.</p><p style="font-size:1rem;line-height:1.8;color:var(--text2);margin-bottom:1.5rem">Didirikan pada 2022, LUXIANA telah melayani lebih dari 15.000 pelanggan setia di seluruh Indonesia dengan koleksi yang dikurasi dengan teliti.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem;text-align:center"><div style="padding:1.4rem;background:var(--bg2);border-radius:14px;border:1px solid var(--border)"><div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--primary)">2022</div><div style="font-size:.78rem;color:var(--text3);margin-top:4px">Tahun Berdiri</div></div><div style="padding:1.4rem;background:var(--bg2);border-radius:14px;border:1px solid var(--border)"><div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--primary)">15K+</div><div style="font-size:.78rem;color:var(--text3);margin-top:4px">Pelanggan</div></div><div style="padding:1.4rem;background:var(--bg2);border-radius:14px;border:1px solid var(--border)"><div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--primary)">200+</div><div style="font-size:.78rem;color:var(--text3);margin-top:4px">Koleksi</div></div></div>`},
+  kontak:{title:'Hubungi Kami',content:`<p style="color:var(--text2);line-height:1.7;margin-bottom:1.75rem">Kami siap membantu Anda. Tim kami merespons dalam 1x24 jam.</p><div style="display:flex;align-items:center;gap:1.1rem;padding:1.1rem;background:var(--bg2);border-radius:12px;margin-bottom:.65rem;border:1px solid var(--border)"><div style="width:40px;height:40px;background:rgba(201,169,110,.12);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.1rem;flex-shrink:0"><i class="fas fa-envelope"></i></div><div><div style="font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em">Email</div><div style="font-weight:500;color:var(--text);margin-top:2px">hello@luxiana.id</div></div></div><div style="display:flex;align-items:center;gap:1.1rem;padding:1.1rem;background:var(--bg2);border-radius:12px;margin-bottom:.65rem;border:1px solid var(--border)"><div style="width:40px;height:40px;background:rgba(201,169,110,.12);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.1rem;flex-shrink:0"><i class="fab fa-whatsapp"></i></div><div><div style="font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em">WhatsApp</div><div style="font-weight:500;color:var(--text);margin-top:2px">+62 812-3456-7890</div></div></div><div style="display:flex;align-items:center;gap:1.1rem;padding:1.1rem;background:var(--bg2);border-radius:12px;margin-bottom:1.4rem;border:1px solid var(--border)"><div style="width:40px;height:40px;background:rgba(201,169,110,.12);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.1rem;flex-shrink:0"><i class="fab fa-instagram"></i></div><div><div style="font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em">Instagram</div><div style="font-weight:500;color:var(--text);margin-top:2px">@luxiana.id</div></div></div><div style="padding:1.3rem;background:rgba(201,169,110,.06);border:1px solid var(--primary);border-radius:12px"><p style="font-size:.86rem;color:var(--text2)">⏰ <strong>Jam Operasional:</strong> Senin – Sabtu, 09.00 – 21.00 WIB</p></div>`},
+  layanan:{title:'Layanan Kami',content:`<p style="color:var(--text2);line-height:1.7;margin-bottom:1.75rem">Kami berkomitmen memberikan pengalaman belanja terbaik dari awal hingga akhir.</p><div style="display:flex;gap:.9rem;padding:1.4rem;background:var(--bg2);border-radius:12px;margin-bottom:.65rem;border:1px solid var(--border)"><div style="font-size:1.4rem;flex-shrink:0">🚚</div><div><strong style="color:var(--text);display:block;margin-bottom:.28rem">Pengiriman Cepat</strong><p style="font-size:.86rem;color:var(--text2);line-height:1.6">JNE, J&T, SiCepat, dan POS Indonesia ke seluruh Indonesia. Estimasi 1-5 hari kerja.</p></div></div><div style="display:flex;gap:.9rem;padding:1.4rem;background:var(--bg2);border-radius:12px;margin-bottom:.65rem;border:1px solid var(--border)"><div style="font-size:1.4rem;flex-shrink:0">✅</div><div><strong style="color:var(--text);display:block;margin-bottom:.28rem">Garansi Keaslian</strong><p style="font-size:.86rem;color:var(--text2);line-height:1.6">Semua produk 100% original. Tidak sesuai? Kami refund penuh tanpa pertanyaan.</p></div></div><div style="display:flex;gap:.9rem;padding:1.4rem;background:var(--bg2);border-radius:12px;margin-bottom:.65rem;border:1px solid var(--border)"><div style="font-size:1.4rem;flex-shrink:0">↩️</div><div><strong style="color:var(--text);display:block;margin-bottom:.28rem">Retur 7 Hari</strong><p style="font-size:.86rem;color:var(--text2);line-height:1.6">Kembalikan dalam 7 hari setelah diterima jika tidak sesuai ekspektasi.</p></div></div><div style="display:flex;gap:.9rem;padding:1.4rem;background:var(--bg2);border-radius:12px;border:1px solid var(--border)"><div style="font-size:1.4rem;flex-shrink:0">🌟</div><div><strong style="color:var(--text);display:block;margin-bottom:.28rem">Personal Styling</strong><p style="font-size:.86rem;color:var(--text2);line-height:1.6">Butuh saran mix & match? Tim stylist kami siap via WhatsApp.</p></div></div>`},
+  bantuan:{title:'FAQ & Bantuan',content:`<p style="color:var(--text2);margin-bottom:1.75rem">Temukan jawaban pertanyaan yang paling sering ditanyakan.</p><details style="border:1px solid var(--border);border-radius:11px;margin-bottom:.65rem;overflow:hidden"><summary style="padding:1rem 1.1rem;cursor:pointer;font-weight:600;color:var(--text);list-style:none;background:var(--bg2)">Bagaimana cara memesan produk?</summary><div style="padding:1rem 1.1rem;font-size:.88rem;color:var(--text2);line-height:1.65;background:var(--surface)">Pilih produk → klik "Beli di Website" → isi data di Checkout → konfirmasi. Nomor pesanan dikirim ke email Anda.</div></details><details style="border:1px solid var(--border);border-radius:11px;margin-bottom:.65rem;overflow:hidden"><summary style="padding:1rem 1.1rem;cursor:pointer;font-weight:600;color:var(--text);list-style:none;background:var(--bg2)">Berapa lama pengiriman?</summary><div style="padding:1rem 1.1rem;font-size:.88rem;color:var(--text2);line-height:1.65;background:var(--surface)">J&T & SiCepat: 1-2 hari | JNE: 2-3 hari | POS Indonesia: 3-5 hari kerja.</div></details><details style="border:1px solid var(--border);border-radius:11px;margin-bottom:.65rem;overflow:hidden"><summary style="padding:1rem 1.1rem;cursor:pointer;font-weight:600;color:var(--text);list-style:none;background:var(--bg2)">Apakah bisa retur barang?</summary><div style="padding:1rem 1.1rem;font-size:.88rem;color:var(--text2);line-height:1.65;background:var(--surface)">Ya, dalam 7 hari setelah diterima, kondisi sempurna dan belum dipakai.</div></details><details style="border:1px solid var(--border);border-radius:11px;overflow:hidden"><summary style="padding:1rem 1.1rem;cursor:pointer;font-weight:600;color:var(--text);list-style:none;background:var(--bg2)">Metode pembayaran apa saja?</summary><div style="padding:1rem 1.1rem;font-size:.88rem;color:var(--text2);line-height:1.65;background:var(--surface)">Transfer bank, e-wallet (GoPay, OVO, Dana), kartu kredit/debit, dan COD untuk area tertentu.</div></details>`},
+  privasi:{title:'Kebijakan Privasi',content:`<p style="font-size:.78rem;color:var(--text3);margin-bottom:1.4rem">Terakhir diperbarui: 1 Januari 2025</p><p style="color:var(--text2);line-height:1.75;margin-bottom:1.4rem">LUXIANA berkomitmen melindungi privasi Anda.</p><h3 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--text);margin:1.4rem 0 .45rem">Informasi yang Dikumpulkan</h3><p style="color:var(--text2);font-size:.88rem;line-height:1.7">Nama, email, nomor telepon, alamat pengiriman, dan informasi transaksi saat pembelian.</p><h3 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--text);margin:1.4rem 0 .45rem">Keamanan Data</h3><p style="color:var(--text2);font-size:.88rem;line-height:1.7">Enkripsi SSL melindungi data selama transmisi. Disimpan di server aman dengan akses terbatas.</p>`},
+  cookie:{title:'Kebijakan Cookie',content:`<p style="font-size:.78rem;color:var(--text3);margin-bottom:1.4rem">Terakhir diperbarui: 1 Januari 2025</p><p style="color:var(--text2);line-height:1.75;margin-bottom:1.4rem">LUXIANA menggunakan cookie untuk meningkatkan pengalaman belanja Anda.</p><h3 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--text);margin:1.4rem 0 .45rem">Apa itu Cookie?</h3><p style="color:var(--text2);font-size:.88rem;line-height:1.7">File teks kecil di perangkat Anda yang membantu kami mengingat preferensi belanja Anda.</p><h3 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--text);margin:1.4rem 0 .45rem">Penyimpanan Lokal</h3><p style="color:var(--text2);font-size:.88rem;line-height:1.7">Kami memakai localStorage untuk keranjang belanja dan preferensi tema di perangkat Anda.</p>`}
+};
+
+// ===== NAVIGATE =====
+window.navigate=function(section,data){
+  if(section==='page'&&pages[data]){
+    const pc=pages[data];
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.getElementById('sec-page').classList.add('active');
+    document.getElementById('page-content').innerHTML=`
+      <button onclick="navigate('home')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:.82rem;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.75rem">
+        <i class="fas fa-arrow-left"></i> Beranda
+      </button>
+      <div style="margin-bottom:.65rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--primary)">Informasi</div>
+      <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.3rem;font-weight:400;color:var(--text);margin-bottom:1.75rem">${pc.title}</h1>
+      ${pc.content}`;
+    window.scrollTo({top:0,behavior:'smooth'});
+    document.querySelector('.nav-links')?.classList.remove('open');
+    return;
+  }
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById('sec-'+section);
+  if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.nav-links a[data-section]').forEach(a=>a.classList.toggle('active',a.dataset.section===section));
+  document.querySelector('.nav-links')?.classList.remove('open');
+  if(section==='home')renderFeatured();
+  if(section==='products')renderProducts();
+  if(section==='detail')showDetail(data);
+  if(section==='cart')renderCart();
+  if(section==='checkout')initCheckout();
+};
+
+// ===== THEME =====
+window.toggleTheme=function(){
+  const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('lx_theme',next);
+  const btn=document.getElementById('theme-toggle');
+  if(btn)btn.innerHTML=next==='dark'?'<i class="fas fa-sun"></i><span>Light</span>':'<i class="fas fa-moon"></i><span>Dark</span>';
+};
+function initTheme(){
+  const saved=localStorage.getItem('lx_theme')||'light';
+  document.documentElement.setAttribute('data-theme',saved);
+  const btn=document.getElementById('theme-toggle');
+  if(btn)btn.innerHTML=saved==='dark'?'<i class="fas fa-sun"></i><span>Light</span>':'<i class="fas fa-moon"></i><span>Dark</span>';
+}
+
+// ===== HAMBURGER =====
+window.toggleMenu=function(){document.querySelector('.nav-links')?.classList.toggle('open')};
+
+// ===== CURSOR STARS =====
+function initCursor(){
+  const c=document.getElementById('cursor-stars'),g=document.querySelector('.cursor-glow');
+  const chars=['✦','✧','⋆','✺','✴','❋','✿','⭐','💫','✨','★','☆'];
+  let last=0;
+  document.addEventListener('mousemove',e=>{
+    if(g){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';}
+    const now=Date.now();if(now-last<85)return;last=now;
+    const s=document.createElement('div');s.className='star';
+    s.textContent=chars[Math.floor(Math.random()*chars.length)];
+    s.style.left=(e.clientX+(Math.random()-.5)*28)+'px';
+    s.style.top=(e.clientY+(Math.random()-.5)*28)+'px';
+    s.style.color=`hsl(${35+Math.random()*30},70%,${60+Math.random()*22}%)`;
+    s.style.fontSize=(10+Math.random()*9)+'px';
+    c.appendChild(s);setTimeout(()=>s.remove(),900);
+  });
+}
+
+// ===== SEARCH =====
+window.onSearch=function(val){
+  searchQuery=val;
+  ['nav-search','search-input'].forEach(id=>{const el=document.getElementById(id);if(el&&el.value!==val)el.value=val;});
+  renderProducts();
+};
+
+// ===== FILTER =====
+window.filterCategory=function(cat){
+  activeCategory=cat;currentPage=1;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+  renderProducts();
+};
+
+// ===== PRODUCTS =====
+function applyFilters(){
+  filteredProducts=products.filter(p=>{
+    const q=searchQuery.toLowerCase();
+    return(!q||p.nama.toLowerCase().includes(q)||p.kategori.toLowerCase().includes(q)||(p.deskripsi&&p.deskripsi.toLowerCase().includes(q)))&&(activeCategory==='Semua'||p.kategori===activeCategory);
+  });
+}
+function renderProducts(){
+  applyFilters();
+  const grid=document.getElementById('products-grid'),countEl=document.getElementById('products-count');
+  if(!grid)return;
+  const total=filteredProducts.length,totalPages=Math.ceil(total/PER_PAGE);
+  const slice=filteredProducts.slice((currentPage-1)*PER_PAGE,currentPage*PER_PAGE);
+  if(countEl)countEl.textContent=`${total} produk ditemukan`;
+  if(!slice.length){
+    grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:4rem 2rem"><div style="font-size:3rem;margin-bottom:1rem">🔍</div><p style="color:var(--text3)">Tidak ada produk ditemukan.</p><button class="btn-ghost" style="margin-top:1rem" onclick="filterCategory('Semua');onSearch('')">Reset</button></div>`;
+    const pg=document.getElementById('pagination');if(pg)pg.innerHTML='';return;
+  }
+  grid.innerHTML=slice.map(cardHTML).join('');
+  renderPagination(totalPages);
+}
+function cardHTML(p){return`<div class="product-card" onclick="navigate('detail',${p.id})"><div class="card-img"><img src="${p.cover}" alt="${p.nama}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?w=500&q=80'"><span class="card-badge">${p.kategori}</span><div class="card-actions"><button class="card-action-btn" onclick="event.stopPropagation();addToCart(${p.id})"><i class="fas fa-shopping-bag"></i></button><button class="card-action-btn" onclick="event.stopPropagation();navigate('detail',${p.id})"><i class="fas fa-eye"></i></button></div></div><div class="card-body"><div class="card-cat">${p.kategori}</div><div class="card-name">${p.nama}</div><div class="card-footer"><div class="card-price">${fmt(p.harga)}</div><button class="card-add-btn" onclick="event.stopPropagation();addToCart(${p.id})"><i class="fas fa-plus"></i></button></div></div></div>`;}
+function renderPagination(tp){
+  const pg=document.getElementById('pagination');if(!pg||tp<=1){if(pg)pg.innerHTML='';return;}
+  let h='';
+  if(currentPage>1)h+=`<button class="page-btn" onclick="goPage(${currentPage-1})"><i class="fas fa-chevron-left"></i></button>`;
+  for(let i=1;i<=tp;i++)h+=`<button class="page-btn${i===currentPage?' active':''}" onclick="goPage(${i})">${i}</button>`;
+  if(currentPage<tp)h+=`<button class="page-btn" onclick="goPage(${currentPage+1})"><i class="fas fa-chevron-right"></i></button>`;
+  pg.innerHTML=h;
+}
+window.goPage=function(n){currentPage=n;renderProducts();window.scrollTo({top:document.getElementById('sec-products')?.offsetTop-80||0,behavior:'smooth'});};
+function renderFeatured(){const g=document.getElementById('featured-grid');if(g)g.innerHTML=products.slice(0,6).map(cardHTML).join('');}
+
+// ===== DETAIL =====
+window.showDetail=function(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  const el=document.getElementById('sec-detail');if(!el)return;
+  el.innerHTML=`<div class="detail-wrap"><div class="detail-img-wrap"><button class="detail-back" onclick="navigate('products')"><i class="fas fa-arrow-left"></i> Kembali ke Produk</button><img class="detail-img-main" src="${p.cover}" alt="${p.nama}" onerror="this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?w=500&q=80'"></div><div class="detail-info"><div class="detail-cat">${p.kategori}</div><h1 class="detail-title">${p.nama}</h1><div class="detail-price">${fmt(p.harga)}</div><div class="detail-divider"></div><p class="detail-desc">${p.deskripsi}</p><div class="detail-btns"><button class="btn-shopee" onclick="window.open('${p.shopee}','_blank')"><i class="fas fa-store"></i> Beli di Shopee</button><button class="btn-add-cart" onclick="addToCart(${p.id})"><i class="fas fa-shopping-bag"></i> Beli di Website</button></div><div class="detail-divider"></div><div style="display:flex;gap:1.75rem;font-size:.8rem;color:var(--text3);flex-wrap:wrap"><div><i class="fas fa-truck" style="color:var(--primary);margin-right:5px"></i>Pengiriman seluruh Indonesia</div><div><i class="fas fa-shield-alt" style="color:var(--primary);margin-right:5px"></i>Garansi original</div><div><i class="fas fa-undo" style="color:var(--primary);margin-right:5px"></i>Retur 7 hari</div></div></div></div>`;
+};
+
+// ===== CART =====
+window.addToCart=function(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  const ex=cart.find(i=>i.id===id);
+  if(ex)ex.qty++;else cart.push({id:p.id,nama:p.nama,harga:p.harga,cover:p.cover,kategori:p.kategori,qty:1});
+  saveCart();updateBadge();showToast('success',`${p.nama} ditambahkan! 🛍️`);
+};
+window.removeFromCart=function(id){cart=cart.filter(i=>i.id!==id);saveCart();updateBadge();renderCart();};
+window.updateQty=function(id,d){const i=cart.find(x=>x.id===id);if(i){i.qty=Math.max(1,i.qty+d);saveCart();renderCart();}};
+function saveCart(){localStorage.setItem('lx_cart',JSON.stringify(cart));}
+function updateBadge(){const b=document.getElementById('cart-badge'),t=cart.reduce((s,i)=>s+i.qty,0);if(b){b.textContent=t;b.style.display=t?'flex':'none';}}
+function cartTotal(){return cart.reduce((s,i)=>s+i.harga*i.qty,0);}
+function renderCart(){
+  const w=document.getElementById('cart-content');if(!w)return;
+  if(!cart.length){w.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">🛍️</div><h3>Keranjang Kosong</h3><p>Belum ada item di keranjang Anda</p><button class="btn-primary" onclick="navigate('products')"><i class="fas fa-shopping-bag"></i> Mulai Belanja</button></div>`;return;}
+  const ship=selectedKurir?{JNE:25000,'J&T':20000,SiCepat:22000,'POS Indonesia':18000}[selectedKurir]:0;
+  w.innerHTML=`<div class="cart-layout"><div><div class="cart-items">${cart.map(i=>`<div class="cart-item"><img class="cart-item-img" src="${i.cover}" alt="${i.nama}" onerror="this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?w=500&q=80'"><div class="cart-item-info"><div class="cart-item-cat">${i.kategori}</div><div class="cart-item-name">${i.nama}</div><div class="cart-item-price">${fmt(i.harga)}</div><div class="cart-item-controls"><button class="qty-btn" onclick="updateQty(${i.id},-1)"><i class="fas fa-minus"></i></button><span class="qty-num">${i.qty}</span><button class="qty-btn" onclick="updateQty(${i.id},1)"><i class="fas fa-plus"></i></button><button class="cart-item-del" onclick="removeFromCart(${i.id})"><i class="fas fa-trash"></i></button></div></div></div>`).join('')}</div></div><div class="cart-summary"><h3>Ringkasan</h3><div class="summary-row"><span>Subtotal</span><span>${fmt(cartTotal())}</span></div><div class="summary-row"><span>Pengiriman</span><span>${ship?fmt(ship):'Pilih kurir dulu'}</span></div><div class="summary-row total"><span>Total</span><span class="val">${fmt(cartTotal()+ship)}</span></div><button class="btn-primary" style="width:100%;margin-top:1.1rem;justify-content:center" onclick="navigate('checkout')"><i class="fas fa-lock"></i> Lanjut Checkout</button><button class="btn-ghost" style="width:100%;margin-top:.65rem;justify-content:center" onclick="navigate('products')"><i class="fas fa-arrow-left"></i> Lanjut Belanja</button></div></div>`;
+}
+
+// ===== CHECKOUT =====
+function initCheckout(){
+  if(!cart.length){showToast('error','Keranjang kosong! Tambahkan produk dulu.');setTimeout(()=>navigate('products'),1500);return;}
+  checkoutStep=1;syncCK();
+  if(currentUser)setTimeout(()=>{const la=document.getElementById('login-area');if(la)renderUserPanel(la);},50);
+}
+function syncCK(){
+  document.querySelectorAll('.ck-step').forEach((el,i)=>{el.classList.toggle('active',i+1===checkoutStep);el.classList.toggle('done',i+1<checkoutStep);});
+  document.querySelectorAll('.ck-panel').forEach((el,i)=>el.classList.toggle('active',i+1===checkoutStep));
+  if(checkoutStep===4)renderOrderSummary();
+}
+window.nextStep=function(){
+  if(checkoutStep===1&&!currentUser){showToast('error','Silakan login dengan Google terlebih dahulu');return;}
+  if(checkoutStep===2){for(const f of['ck-nama','ck-hp','ck-email','ck-alamat','ck-kota','ck-provinsi','ck-pos']){if(!document.getElementById(f)?.value.trim()){showToast('error','Lengkapi semua data pengiriman');return;}}}
+  if(checkoutStep===3&&!selectedKurir){showToast('error','Pilih kurir pengiriman terlebih dahulu');return;}
+  if(checkoutStep<5){checkoutStep++;syncCK();if(checkoutStep===5)placeOrder();}
+};
+window.prevStep=function(){if(checkoutStep>1){checkoutStep--;syncCK();}};
+window.selectKurir=function(k){
+  selectedKurir=k;
+  document.querySelectorAll('.kurir-card').forEach(c=>c.classList.remove('selected'));
+  document.querySelector(`.kurir-card[data-kurir="${k}"]`)?.classList.add('selected');
+};
+function renderOrderSummary(){
+  const el=document.getElementById('order-summary-items');if(!el)return;
+  const ship={JNE:25000,'J&T':20000,SiCepat:22000,'POS Indonesia':18000}[selectedKurir]||0;
+  el.innerHTML=`<div class="order-items">${cart.map(i=>`<div class="order-item"><img class="order-item-img" src="${i.cover}" alt="${i.nama}" onerror="this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?w=500&q=80'"><div><div class="order-item-name">${i.nama}</div><div class="order-item-qty">x${i.qty}</div></div><div class="order-item-price">${fmt(i.harga*i.qty)}</div></div>`).join('')}</div><div class="summary-row"><span>Subtotal</span><span>${fmt(cartTotal())}</span></div><div class="summary-row"><span>Kurir (${selectedKurir})</span><span>${fmt(ship)}</span></div><div class="summary-row total"><span>Total Pembayaran</span><span class="val">${fmt(cartTotal()+ship)}</span></div>`;
+}
+function placeOrder(){
+  const ship={JNE:25000,'J&T':20000,SiCepat:22000,'POS Indonesia':18000}[selectedKurir]||0;
+  const num='LX'+Date.now().toString().slice(-8).toUpperCase();
+  const buyer={nama:document.getElementById('ck-nama')?.value||currentUser?.name||'',hp:document.getElementById('ck-hp')?.value||'',email:document.getElementById('ck-email')?.value||currentUser?.email||'',alamat:document.getElementById('ck-alamat')?.value||'',kota:document.getElementById('ck-kota')?.value||'',provinsi:document.getElementById('ck-provinsi')?.value||'',pos:document.getElementById('ck-pos')?.value||''};
+  orders.push({id:num,date:new Date().toISOString(),items:[...cart],buyer,kurir:selectedKurir,subtotal:cartTotal(),shipping:ship,total:cartTotal()+ship,timeline:[{status:'Pesanan Dikonfirmasi',time:new Date().toLocaleString('id-ID')},{status:'Sedang Dikemas',time:'Menunggu...'},{status:'Dikirim',time:'Menunggu...'},{status:'Tiba di Tujuan',time:'Menunggu...'}]});
+  localStorage.setItem('lx_orders',JSON.stringify(orders));
+  const p5=document.getElementById('ck-panel-5');
+  if(p5)p5.innerHTML=`<div class="success-wrap"><div class="success-icon"><i class="fas fa-check"></i></div><h2>Pembelian Berhasil! 🎉</h2><p>Terima kasih, <strong>${buyer.nama||'Pelanggan'}</strong>!</p><p>Pesanan Anda sedang diproses.</p><div class="order-number">${num}</div><p style="font-size:.8rem;color:var(--text3);margin-bottom:1.75rem">Simpan nomor pesanan untuk melacak pengiriman</p><div style="display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap"><button class="btn-primary" onclick="navigate('track')"><i class="fas fa-map-marker-alt"></i> Lacak Pesanan</button><button class="btn-ghost" onclick="navigate('home')"><i class="fas fa-home"></i> Beranda</button></div></div>`;
+  cart=[];saveCart();updateBadge();selectedKurir=null;
+}
+
+// ===== GEOLOCATION =====
+window.useGeoLocation=function(){
+  if(!navigator.geolocation){showToast('error','Browser tidak mendukung geolokasi');return;}
+  showToast('info','Mendapatkan lokasi Anda...');
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&format=json&accept-language=id`);const d=await r.json();const a=d.address||{};
+    const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||'';};
+    set('ck-alamat',d.display_name);set('ck-kota',a.city||a.town||a.county);set('ck-provinsi',a.state);set('ck-pos',a.postcode);
+    showToast('success','Lokasi berhasil diisi otomatis!');}catch{showToast('error','Gagal mendapatkan alamat. Isi manual.');}
+  },()=>showToast('error','Akses lokasi ditolak oleh browser.'));
+};
+
+// ===== GOOGLE LOGIN =====
+window.googleLogin=function(){
+  showToast('info','Menghubungkan ke Google...');
+  setTimeout(()=>{
+    currentUser={name:'Pengguna Luxiana',email:'pengguna@gmail.com'};
+    localStorage.setItem('lx_user',JSON.stringify(currentUser));
+    const la=document.getElementById('login-area');if(la)renderUserPanel(la);
+    showToast('success',`Selamat datang, ${currentUser.name}! ✨`);
+  },1200);
+};
+window.logout=function(){
+  currentUser=null;localStorage.removeItem('lx_user');
+  const la=document.getElementById('login-area');
+  if(la)la.innerHTML=googleBtnHTML();
+  showToast('info','Berhasil keluar');
+};
+function renderUserPanel(c){
+  if(!c||!currentUser)return;
+  c.innerHTML=`<div class="user-logged"><div class="user-avatar">${currentUser.name[0].toUpperCase()}</div><div><div class="user-name">${currentUser.name}</div><div class="user-email">${currentUser.email}</div></div><button style="background:none;border:none;color:var(--text3);cursor:pointer;margin-left:auto;font-size:.8rem;font-family:'DM Sans',sans-serif" onclick="logout()">Keluar</button></div><p style="font-size:.83rem;color:var(--primary);margin-top:.9rem;text-align:center">✅ Login berhasil. Lanjutkan ke langkah berikutnya.</p>`;
+}
+function googleBtnHTML(){return`<div class="google-login-wrap"><div style="text-align:center"><p style="font-size:.88rem;color:var(--text2);margin-bottom:.4rem">Masuk untuk melanjutkan pembelian</p><p style="font-size:.75rem;color:var(--text3)">Data Anda aman dan terenkripsi 🔒</p></div><button class="google-btn" onclick="googleLogin()"><svg style="width:19px;height:19px" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Masuk dengan Google</button></div>`;}
+
+// ===== TRACK ORDER =====
+window.trackOrder=function(){
+  const num=document.getElementById('track-num')?.value.trim().toUpperCase();
+  const contact=document.getElementById('track-contact')?.value.trim();
+  if(!num||!contact){showToast('error','Isi nomor pesanan dan kontak');return;}
+  const order=orders.find(o=>o.id===num&&(o.buyer.email===contact||o.buyer.hp===contact));
+  const result=document.getElementById('track-result');if(!result)return;
+  result.style.display='block';
+  if(!order){result.innerHTML=`<div style="text-align:center;padding:2rem"><div style="font-size:2.5rem;margin-bottom:1rem">❌</div><p style="color:var(--text2)">Pesanan tidak ditemukan.</p><p style="font-size:.8rem;color:var(--text3);margin-top:.5rem">Periksa nomor pesanan dan email/HP Anda.</p></div>`;return;}
+  result.innerHTML=`<div style="margin-bottom:1.1rem"><div style="font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);margin-bottom:.3rem">Nomor Pesanan</div><div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--text)">${order.id}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1.4rem;font-size:.83rem"><div><span style="color:var(--text3)">Pembeli:</span> <strong>${order.buyer.nama}</strong></div><div><span style="color:var(--text3)">Kurir:</span> <strong>${order.kurir}</strong></div><div><span style="color:var(--text3)">Total:</span> <strong style="color:var(--primary)">${fmt(order.total)}</strong></div><div><span style="color:var(--text3)">Item:</span> <strong>${order.items.length} produk</strong></div></div><div style="font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:.9rem">Status Pengiriman</div><div class="track-timeline">${order.timeline.map((ev,i)=>`<div class="track-event"><div class="track-dot${i===0?' active':''}"></div><div><div class="track-event-title">${ev.status}</div><div class="track-event-time">${ev.time}</div></div></div>`).join('')}</div>`;
+};
+
+// ===== TOAST =====
+window.showToast=function(type,msg){
+  const icons={success:'fa-check-circle',error:'fa-times-circle',info:'fa-info-circle'};
+  const c=document.getElementById('toast-container');if(!c)return;
+  const t=document.createElement('div');t.className=`toast ${type}`;
+  t.innerHTML=`<i class="fas ${icons[type]||'fa-info-circle'} toast-icon"></i><span>${msg}</span>`;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(60px)';t.style.transition='.3s ease';setTimeout(()=>t.remove(),300);},3500);
+};
+
+// ===== HELPERS =====
+function fmt(n){return'Rp '+n.toLocaleString('id-ID');}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded',()=>{
+  initTheme();
+  initCursor();
+  renderFeatured();
+  renderProducts();
+  updateBadge();
+  if(currentUser){const la=document.getElementById('login-area');if(la)renderUserPanel(la);}
+  setTimeout(()=>{const ls=document.getElementById('loading-screen');if(ls){ls.style.opacity='0';setTimeout(()=>ls.remove(),500);}},1200);
+});
+</script>
+</body>
+</html>
